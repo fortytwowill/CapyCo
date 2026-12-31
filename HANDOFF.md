@@ -120,3 +120,11 @@ Plus a small bonus rename: WhyCapyCo's "Vibe Coding" feature card is now **"AI-A
 - Deleted `Testimonial.tsx` (Sarah Jenkins, Miguel Torres, Elena Rossi placeholders)
 - Dropped from `page.tsx` section stack
 - `siteContent.testimonials` kept empty stub (`show: false`) for future real quotes
+
+## 2026-12-31 — GitHub Actions CI (PR #15)
+- Branch/PR: `ci/github-actions` → https://github.com/fortytwowill/CapyCo/pull/15
+- Added `.github/workflows/ci.yml`: pnpm 12 + Node 24, frozen install, `pnpm lint`, `pnpm build` on push/PR to `master` plus manual dispatch.
+- Fixed `pnpm-workspace.yaml`: the `allowBuilds.sharp` placeholder (`set this to true or false`) became `sharp: true`. pnpm 12 exits `ERR_PNPM_IGNORED_BUILDS` on the unapproved sharp install script; `pnpm approve-builds sharp` writes this key. (`onlyBuiltDependencies` is the older key and does not fix it on pnpm 12.)
+- Verified after the fix: fresh `pnpm install --frozen-lockfile` exit 0, `pnpm lint` 0 errors / 1 pre-existing warning (`Services.tsx` unused var), `pnpm build` success (9 static pages). GitHub CI run green; CodeRabbit review pass after `@coderabbitai review` (repo is under 10 stars, so CodeRabbit skips automatic review).
+- Files: `.github/workflows/ci.yml` (new), `pnpm-workspace.yaml` (one-line value), `HANDOFF.md` (this entry).
+- Next: merge PR #15 to activate CI on `master`.
